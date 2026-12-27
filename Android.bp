@@ -1,0 +1,28 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+soong_namespace {
+    imports: [
+        "vendor/xiaomi/dagu",
+    ],
+}
+
+vintf_fragment {
+    name: "vendor.xiaomi.hardware.touchfeature@1.0_manifest",
+    src: "configs/vintf/vendor.xiaomi.hardware.touchfeature@1.0_manifest.xml",
+    vendor: true,
+}
+
+vintf_fragment {
+    name: "vendor.xiaomi.hardware.citsensorservice@1.1_manifest",
+    src: "configs/vintf/vendor.xiaomi.hardware.citsensorservice@1.1_manifest.xml",
+    vendor: true,
+}
+
+vintf_fragment {
+    name: "vendor.xiaomi.hardware.displayfeature@1.0_manifest",
+    src: "configs/vintf/vendor.xiaomi.hardware.displayfeature@1.0_manifest.xml",
+    vendor: true,
+}

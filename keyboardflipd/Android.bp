@@ -1,0 +1,16 @@
+cc_binary {
+    name: "keyboardflipd",
+    relative_install_path: "hw",
+    vendor: true,
+    local_include_dirs: ["."],
+    srcs: [
+        "keyboardflipd.cpp",
+    ],
+    shared_libs: [
+        "libbase",
+        "libhidlbase",
+        "libutils",
+        "liblog",
+        "vendor.xiaomi.hardware.keyboardnanoapp@1.0",
+    ],
+}
