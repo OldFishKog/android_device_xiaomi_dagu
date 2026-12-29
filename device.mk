@@ -36,7 +36,8 @@ TARGET_SUPPORTS_FINGERPRINT := true
 
 # Rootdir
 PRODUCT_PACKAGES += \
-    init.dagu.rc
+    init.dagu.rc \
+    zram-setup
 
 # RRO Overlays
 PRODUCT_PACKAGES += \

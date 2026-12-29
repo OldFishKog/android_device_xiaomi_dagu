@@ -26,3 +26,11 @@ vintf_fragment {
     src: "configs/vintf/vendor.xiaomi.hardware.displayfeature@1.0_manifest.xml",
     vendor: true,
 }
+
+cc_binary {
+    name: "zram-setup",
+    vendor: true,
+    srcs: ["zram/zram-setup.c"],
+    shared_libs: ["liblog"],
+    cflags: ["-Wall"],
+}

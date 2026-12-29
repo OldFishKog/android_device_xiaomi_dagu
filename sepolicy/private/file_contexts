@@ -6,3 +6,4 @@
 /vendor/bin/hw/vendor\.xiaomi\.hardware\.keyboardnanoapp@1\.0-client u:object_r:nanoapp_exec:s0
 /dev/nanodev0    u:object_r:nanodev0_device:s0
 /dev/xiaomi-touch    u:object_r:xiaomi_touch_device:s0
+/vendor/bin/zram-setup    u:object_r:zram_config_exec:s0

@@ -79,3 +79,29 @@ allow hal_touchfeature_xiaomi_default xiaomi_touch_device:chr_file rw_file_perms
 
 # citsensorservice SSC (sensor subsystem) communication
 allow hal_citsensorservice_xiaomi_default self:qipcrtr_socket { create bind read write setopt getopt };
+
+# zram-setup (root helper for Developer options > ZRAM swap size)
+# zram-setup: root helper that enables/disables and resizes zram0 swap
+# according to persist.sys.zram.size_mb (written by Developer options).
+
+type zram_config, domain;
+type zram_config_exec, vendor_file_type, exec_type, file_type;
+
+init_daemon_domain(zram_config)
+
+# Read persist.sys.zram.size_mb
+get_prop(zram_config, system_prop)
+
+# zram sysfs: comp_algorithm / max_comp_streams / disksize / reset
+allow zram_config sysfs_zram:dir search;
+allow zram_config sysfs_zram:file rw_file_perms;
+
+# /dev/block/zram0 (ram_device) for the swap header and swapon/swapoff
+allow zram_config block_device:dir search;
+allow zram_config ram_device:blk_file rw_file_perms;
+
+# swapon()/swapoff() syscalls
+allow zram_config self:capability sys_admin;
+
+# Debug: read /proc/swaps
+allow zram_config proc_swaps:file r_file_perms;
