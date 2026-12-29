@@ -4,4 +4,4 @@
 #
 
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/lineage_dagu.mk
+    $(LOCAL_DIR)/custom_dagu.mk
