@@ -95,7 +95,7 @@ allow zram_config sysfs_zram:file rw_file_perms;
 
 # /dev/block/zram0 (ram_device) for the swap header and swapon/swapoff
 allow zram_config block_device:dir search;
-allow zram_config ram_device:blk_file rw_file_perms;
+allow zram_config { ram_device swap_block_device }:blk_file rw_file_perms;
 
 # swapon()/swapoff() syscalls
 allow zram_config self:capability sys_admin;

@@ -98,6 +98,10 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     androidx.window.extensions
 
+# Default zram size property (0 = off); lets init expand
+# ${persist.sys.zram.size_mb} for the zram-config service even before it is set.
+PRODUCT_SYSTEM_PROPERTIES += persist.sys.zram.size_mb=0
+
 # Shipping API level
 PRODUCT_SHIPPING_API_LEVEL := 31
 
