@@ -38,6 +38,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/swap.h>
+#include <sys/system_properties.h>
 #include <sys/types.h>
 #include <unistd.h>
 
