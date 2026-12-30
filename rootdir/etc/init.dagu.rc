@@ -26,7 +26,7 @@ on property:persist.sys.zram.size_mb=*
     # Re-apply zram whenever the "ZRAM swap size" developer option changes
     start zram-config
 
-service zram-config /vendor/bin/zram-setup
+service zram-config /vendor/bin/zram-setup ${persist.sys.zram.size_mb}
     class main
     user root
     group root

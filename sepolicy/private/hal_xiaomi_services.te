@@ -89,9 +89,6 @@ type zram_config_exec, vendor_file_type, exec_type, file_type;
 
 init_daemon_domain(zram_config)
 
-# Read persist.sys.zram.size_mb
-get_prop(zram_config, system_prop)
-
 # zram sysfs: comp_algorithm / max_comp_streams / disksize / reset
 allow zram_config sysfs_zram:dir search;
 allow zram_config sysfs_zram:file rw_file_perms;

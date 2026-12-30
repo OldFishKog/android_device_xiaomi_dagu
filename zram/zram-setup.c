@@ -17,8 +17,9 @@
 /*
  * zram-setup: (re)configure /dev/block/zram0 as swap from a system property.
  *
- * Reads persist.sys.zram.size_mb (set from Settings > Developer options >
- * "ZRAM swap size") and applies it immediately:
+ * Takes the size in MB as argv[1] (init expands ${persist.sys.zram.size_mb},
+ * set from Settings > Developer options > "ZRAM swap size") and applies it
+ * immediately:
  *   - 0      -> disable zram (swapoff + reset)
  *   - N > 0  -> enable zram with N MB (swapoff, reset, set lz4/streams,
  *               set disksize, write swap header, swapon)
@@ -38,13 +39,11 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/swap.h>
-#include <sys/system_properties.h>
 #include <sys/types.h>
 #include <unistd.h>
 
 #define ZRAM_DEV    "/dev/block/zram0"
 #define ZRAM_SYSFS  "/sys/block/zram0"
-#define PROP_SIZE   "persist.sys.zram.size_mb"
 #define MAX_SIZE_MB 8192
 #define PAGE_SIZE_  4096
 
@@ -132,10 +131,11 @@ static int format_swap(uint64_t size_bytes) {
     return ret;
 }
 
-int main(void) {
-    char prop[PROP_VALUE_MAX] = "0";
-    const int plen = __system_property_get(PROP_SIZE, prop);
-    long size_mb = (plen > 0) ? strtol(prop, NULL, 10) : 0;
+int main(int argc, char **argv) {
+    long size_mb = 0;
+    if (argc > 1 && argv[1] != NULL && argv[1][0] != '\0') {
+        size_mb = strtol(argv[1], NULL, 10);
+    }
     if (size_mb < 0) size_mb = 0;
     if (size_mb > MAX_SIZE_MB) size_mb = MAX_SIZE_MB;
     const uint64_t size_bytes = (uint64_t)size_mb * 1024ULL * 1024ULL;
