@@ -1,0 +1,2 @@
+# Stylus battery state published by pen-soc (see pen_soc.te)
+persist.sys.pen_   u:object_r:pen_soc_prop:s0

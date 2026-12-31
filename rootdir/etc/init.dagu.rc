@@ -24,10 +24,19 @@ on property:sys.boot_completed=1
     # Configure zram swap from persist.sys.zram.size_mb (0 = disabled)
     write /proc/sys/vm/swappiness 100
     start zram-config
+    # Publish stylus battery state (persist.sys.pen_*)
+    start pen-soc
 
 on property:persist.sys.zram.size_mb=*
     # Re-apply zram whenever the "ZRAM swap size" developer option changes
     start zram-config
+
+service pen-soc /vendor/bin/pen-soc
+    class late_start
+    user root
+    group root
+    disabled
+    seclabel u:r:pen_soc:s0
 
 service zram-config /vendor/bin/zram-setup ${persist.sys.zram.size_mb}
     class main

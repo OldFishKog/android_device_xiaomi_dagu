@@ -37,7 +37,16 @@ TARGET_SUPPORTS_FINGERPRINT := true
 # Rootdir
 PRODUCT_PACKAGES += \
     init.dagu.rc \
-    zram-setup
+    zram-setup \
+    pen-soc
+
+# Stylus battery UI (Settings page / status bar icon / widget / QS tile / notifications)
+PRODUCT_PACKAGES += \
+    PenSoc
+
+# Default-grant POST_NOTIFICATIONS to PenSoc (stylus battery notifications)
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/default-permissions/pensoc.xml:system/etc/default-permissions/pensoc.xml
 
 # RRO Overlays
 PRODUCT_PACKAGES += \

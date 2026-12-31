@@ -1,0 +1,27 @@
+# pen-soc: root helper that reads the IDT P9418 stylus battery sysfs and mirrors
+# it into system properties for the Settings page / status bar / widget / QS tile.
+
+type pen_soc, domain;
+type pen_soc_exec, vendor_file_type, exec_type, file_type;
+
+# System-owned, publicly readable property (enforced by enforce_sysprop_owner):
+# non-coredomain domains such as pen_soc may set system_public_property_type props.
+system_public_prop(pen_soc_prop)
+
+init_daemon_domain(pen_soc)
+
+# Read /sys/class/power_supply/idt/{reverse_pen_soc,reverse_chg_hall4,reverse_chg_mode}
+allow pen_soc sysfs:file r_file_perms;
+allow pen_soc sysfs:dir search;
+
+# Publish persist.sys.pen_{soc,present,charging}
+set_prop(pen_soc, pen_soc_prop)
+
+# Read the properties from system apps:
+#  - Settings = system_app
+#  - SystemUI = platform_app
+#  - PenSoc (targetSdk 35) = platform_app_36 -> covered by platform_app_all
+#  - adb shell (getprop debugging) = shell
+get_prop(platform_app_all, pen_soc_prop)
+get_prop(system_app, pen_soc_prop)
+get_prop(shell, pen_soc_prop)
