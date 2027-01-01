@@ -14,10 +14,6 @@ init_daemon_domain(pen_soc)
 allow pen_soc sysfs:file r_file_perms;
 allow pen_soc sysfs:dir search;
 
-# Watch the himax-stylus input device for BTN_TOUCH (pen tip contact)
-allow pen_soc input_device:dir search;
-allow pen_soc input_device:chr_file r_file_perms;
-
 # Publish persist.sys.pen_{soc,present,charging}
 set_prop(pen_soc, pen_soc_prop)
 
